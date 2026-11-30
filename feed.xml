@@ -9,7 +9,16 @@
 		<managingEditor>anthony@profullstack.com (Anthony Ettinger)</managingEditor>
 		<webMaster>anthony@profullstack.com (Anthony Ettinger)</webMaster>
 		<generator>build-feed.mjs</generator>
-		<lastBuildDate>Wed, 25 Nov 2026 13:53:02 GMT</lastBuildDate>
+		<lastBuildDate>Mon, 30 Nov 2026 12:57:08 GMT</lastBuildDate>
+
+		<item>
+			<title>Train your own model on the c0mpute network (and how to be the machine that trains it)</title>
+			<link>https://dev.profullstack.com/~anthony/blog/283-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/283-post.html</guid>
+			<pubDate>Mon, 30 Nov 2026 12:56:16 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>How to fine-tune a small language model on the c0mpute network with one command, how every run now records exactly how it was trained so anyone can train it again, and how to run a training node or a whole fleet of them.</description>
+		</item>
 
 		<item>
 			<title>The patch was the outage: what the NSA network going down teaches the rest of us</title>
@@ -90,15 +99,6 @@
 			<pubDate>Wed, 11 Nov 2026 06:09:36 GMT</pubDate>
 			<dc:creator>Anthony Ettinger</dc:creator>
 			<description>c0mpute nodes sell day passes to AI training crawlers over x402, paid through CoinPay to the operator's own wallet, plus ThreatCrush on every node and a CoinPay key-scope audit.</description>
-		</item>
-
-		<item>
-			<title>Join the revolution: your spare box can be a c0mpute node</title>
-			<link>https://dev.profullstack.com/~anthony/blog/273-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/273-post.html</guid>
-			<pubDate>Sun, 08 Nov 2026 15:38:00 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>c0mpute pools spare CPUs and GPUs from ordinary machines into one open network. One command turns your box into a node that serves inference, transcoding and storage jobs. Here is why that matters and what a node does today.</description>
 		</item>
 	</channel>
 </rss>

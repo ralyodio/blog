@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Train your own model on the c0mpute network (and how to be the machine that trains it) &mdash; Chovy's Blog</title>
+<link rel="canonical" href="https://dev.profullstack.com/~anthony/blog/283-post.html">
+<link rel="alternate" type="application/rss+xml" title="Chovy's Blog" href="feed.xml">
+<meta name="date" content="2026-11-30T12:56:16Z">
+<meta name="description" content="How to fine-tune a small language model on the c0mpute network with one command, how every run now records exactly how it was trained so anyone can train it again, and how to run a training node or a whole fleet of them.">
+</head>
+<body>
+
+<article>
+
+<h1>Train your own model on the c0mpute network (and how to be the machine that trains it)</h1>
+
+<p><em>2026-11-30, by Anthony &ldquo;chovy&rdquo; Ettinger.</em></p>
+
+<p><small><strong>How this was written:</strong> drafted with an AI assistant from the c0mpute source and docs, then edited by me.</small></p>
+
+<aside data-cp-ad data-slot="50ba73a3-22b6-4264-9b2d-7f866759e287" data-format="text_link"></aside>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p><a href="https://c0mpute.com">c0mpute</a> is our peer-to-peer compute market. One of the things it does is fine-tune language models: you bring a pile of text and a small open model, a machine on the network trains a LoRA adapter on it while you watch, and you get back a few megabytes that turn the base model into your model. No GPU, no cloud account, no Python on your side.</p>
+
+<p>As of v0.3.125 every run also writes down exactly how it was trained, so anyone can train it again. Here is how to use it, and how to be one of the machines doing the training.</p>
+
+<h3>1. Train a model</h3>
+
+<p>Install c0mpute, then point it at a dataset:</p>
+
+<pre><code>curl -fsSL https://c0mpute.com/install.sh | sh
+
+c0mpute train lora --base Qwen/Qwen2.5-0.5B-Instruct \
+  --dataset corpus.jsonl --out my-agent --max-steps 400 --yes</code></pre>
+
+<p>The dataset is JSONL. Each line is one of three shapes:</p>
+
+<pre><code>{"title": "Pricing your first plan", "text": "One monthly price, one annual price..."}
+{"prompt": "How should I price my SaaS?", "completion": "Start with one plan..."}
+{"messages": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "hello"}]}</code></pre>
+
+<p>Without <code>--yes</code> it checks the data and tells you what it would send, then stops. With it, workers bid, one under <code>--max-price</code> (default $1) wins, and you watch it train. This is a tiny six-step test run:</p>
+
+<pre><code>training HuggingFaceTB/SmolLM2-135M-Instruct on cpu (48 docs, 6 steps)
+eval @0: {"perplexity":6.22}
+[########################] step 6/6  loss 1.93  92.5 tok/s
+eval @6: {"perplexity":6.14}</code></pre>
+
+<p>The adapter only comes back if its hash matches the worker&rsquo;s signed receipt. Then ask it something:</p>
+
+<pre><code>c0mpute infernet text chat --adapter ./my-agent "How should a 3-person SaaS price its first plan?"</code></pre>
+
+<p>A few flags worth knowing: <code>--gpu</code> asks for a CUDA worker, <code>--worker &lt;peer-id&gt;</code> keeps your data on a machine you trust, and <code>--replicas 3</code> trains the same job on three different workers and keeps the adapter most of them agree on (and costs up to three times as much). <code>c0mpute train lora --help</code> lists the rest.</p>
+
+<h3>2. Every model says how it was made</h3>
+
+<p>Next to the adapter you now get <code>openmodel.json</code> and <code>TRAINING.md</code>. They record the base model and the exact Hugging Face revision, every hyperparameter including the seed, the dataset&rsquo;s sha256, which worker trained it, the receipt, the before and after scores, and the steps to do it again. Handing the record back re-runs the training:</p>
+
+<pre><code>c0mpute train lora --from my-agent/openmodel.json --dataset corpus.jsonl --out my-agent-again --yes</code></pre>
+
+<p>It refuses a dataset whose hash doesn&rsquo;t match, because a different dataset makes a different model. If you want the same recipe on new data, pull the job out: <code>jq .job openmodel.json &gt; job.json</code>.</p>
+
+<p>Two runs never produce the same adapter file. CPU and GPU workers draw different random dropout masks from the same seed, and math libraries add numbers up in different orders. So &ldquo;reproduced&rdquo; means the same base revision, the same number of steps, held-out perplexity within 10%, and LoRA weights within a set distance of the original. The format is open: <a href="https://github.com/profullstack/c0mpute/blob/master/docs/openmodel.md">OpenModel v1 spec</a>, <a href="https://c0mpute.com/schemas/openmodel/v1.json">JSON Schema</a>.</p>
+
+<p>We wrote records for the three agents we&rsquo;ve published, including <a href="https://huggingface.co/profullstack/not-a-lawyer-agent">not-a-lawyer-agent</a> and tax-guy-agent. They&rsquo;re in <a href="https://github.com/profullstack/c0mpute/tree/master/examples/business-strategist-agent/openmodel">the example repo</a>, next to <a href="https://github.com/profullstack/c0mpute/tree/master/examples/business-strategist-agent">the scripts</a> that build a dataset from <a href="https://rssamplifier.com">rssamplifier</a> topics and <a href="https://pit.world">pit.world</a> search, publish to Hugging Face, and export a GGUF for Ollama. One honest note: those agents write in the right voice but invent facts. A 0.5B model learns the register, not the knowledge, so the chat front end puts search results in the prompt.</p>
+
+<h3>3. Be the machine that trains</h3>
+
+<p>A training node is a normal c0mpute install plus a Python runtime for training (PyTorch, transformers and peft, about 1 GB):</p>
+
+<pre><code>curl -fsSL https://c0mpute.com/install.sh | sh      # c0mpute, infernet and coinpay
+infernet model runtime setup --peft --yes          # the training runtime
+c0mpute infernet text serve                        # take training and chat jobs</code></pre>
+
+<p>It trains one job at a time, answers chat requests in between, and only advertises what it can actually do (CPU or CUDA, and how much RAM). To keep it running across reboots, put it in a systemd user unit:</p>
+
+<pre><code># ~/.config/systemd/user/c0mpute-text.service
+[Unit]
+Description=c0mpute text training worker
+After=network-online.target
+
+[Service]
+ExecStart=%h/.c0mpute/bin/c0mpute infernet text serve
+Restart=always
+Nice=10
+
+[Install]
+WantedBy=default.target</code></pre>
+
+<pre><code>systemctl --user enable --now c0mpute-text
+loginctl enable-linger $USER    # keep it running when you log out</code></pre>
+
+<p>The rest of the network (transcoding, speech, images, music, storage) runs in the regular worker, which installs as its own service:</p>
+
+<pre><code>c0mpute worker install          # systemd user unit, starts at boot</code></pre>
+
+<p>Lessons from running these ourselves: one training job per box (two at once thrashed swap and went from 16 to 100 seconds a step), give it RAM headroom beside anything else it runs, and a 6-core box is too slow to be worth it for 0.5B models. Check who&rsquo;s online at <a href="https://c0mpute.com/nodes">c0mpute.com/nodes</a>.</p>
+
+<h3>4. Run a fleet</h3>
+
+<p>Once you have more than one box, link them to your account and drive them together. Sign in once, then link each node:</p>
+
+<pre><code>c0mpute login          # approve on c0mpute.com with CoinPay, a passkey or a password
+c0mpute node link      # this box signs a challenge with its identity key</code></pre>
+
+<p>For boxes with no browser, make an enrollment token and use it in your provisioning script:</p>
+
+<pre><code>c0mpute fleet token create --name rack-a --expires 7d --tags rack-a --max-uses 50
+# on each new box:
+curl -fsSL https://c0mpute.com/install.sh | sh
+c0mpute node link --token c0e_...</code></pre>
+
+<p>Then manage them from anywhere:</p>
+
+<pre><code>c0mpute fleet ls                          # status, version, hardware, jobs, earnings
+c0mpute fleet tag node1 node2 --set gpu,home
+c0mpute fleet update --all                # install the latest release and restart
+c0mpute fleet pause --tag home            # stop bidding, running jobs finish
+c0mpute fleet earnings                    # per node: 24h, 30d, all time
+c0mpute fleet alerts                      # email when a node goes offline or disk runs low</code></pre>
+
+<p>The same view is on the web at <a href="https://c0mpute.com/dashboard/nodes">c0mpute.com/dashboard/nodes</a>. The fleet commands don&rsquo;t switch the training worker on or off yet, so that unit still goes into your provisioning script.</p>
+
+<h3>Where it stands</h3>
+
+<p>Few training workers are online, so a job can wait for one. Each receipt records the winning bid, but payouts for training jobs aren&rsquo;t settled yet, so running a training node today is helping out, not a business. And the worker still loads the base model&rsquo;s newest version rather than the recorded one; c0mpute warns you when Hugging Face has moved on since a run. All of that is in <a href="https://github.com/profullstack/c0mpute/blob/master/dips/0036-openmodel-training-records.md">DIP 0036</a> and <a href="https://github.com/profullstack/c0mpute/blob/master/dips/0027-infernet-text-train.md">DIP 0027</a>, and the walkthrough is at <a href="https://c0mpute.com/train">c0mpute.com/train</a>.</p>
+
+<p>If you train models today, do you keep a record of how each one was made, or do you trust that you&rsquo;ll remember the seed?</p>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Find me: <a rel="me" href="https://defcon.social/@chovy">Mastodon</a> &middot;
+<a rel="me" href="https://github.com/ralyodio">GitHub</a> &middot;
+<a rel="me" href="mailto:anthony@profullstack.com">email</a></p>
+
+</article>
+
+<script data-site="099436d8-e1b1-4b4e-bc04-b3fbff5c4ead" src="https://crawlproof.com/stats.js" async></script>
+<script src="https://crawlproof.com/ad.js" async></script>
+
+</body>
+</html>
