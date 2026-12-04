@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add a feature to any website by describing it: feature.agent &mdash; Chovy's Blog</title>
+<link rel="canonical" href="https://dev.profullstack.com/~anthony/blog/284-post.html">
+<link rel="alternate" type="application/rss+xml" title="Chovy's Blog" href="feed.xml">
+<meta name="date" content="2026-12-04T07:07:45Z">
+<meta name="description" content="feature.agent is an AI widget for web extensions: describe a feature, review the code, and it runs inside the page with your own login. No iframes. Free for 30 days, no credit card.">
+</head>
+<body>
+
+<article>
+
+<h1>Add a feature to any website by describing it: feature.agent</h1>
+
+<p><em>2026-12-04, by Anthony &ldquo;chovy&rdquo; Ettinger.</em></p>
+
+<p><small><strong>How this was written:</strong> drafted with an AI assistant from my own notes, then edited by me.</small></p>
+
+<aside data-cp-ad data-slot="50ba73a3-22b6-4264-9b2d-7f866759e287" data-format="text_link"></aside>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Every web app you use is missing something. A CSV export on the orders table. A &quot;draft reply&quot; button in the helpdesk. A column the vendor will add &quot;next quarter&quot;. You can file a request and wait, or you can write a userscript, and most people do neither.</p>
+
+<p><a href="https://feature.agent.pit.world/">feature.agent</a> is a third option. Open it on the page, say what is missing in a sentence or two, and it writes the feature, shows it to you, and runs it inside the page with the login you already have.</p>
+
+<p>It is free for 30 days. No credit card and no email: the trial starts with your first build.</p>
+
+<h3>How it works</h3>
+
+<ol>
+	<li><strong>Describe.</strong> Click the icon on the page you want to improve and write what you want. You can point at an element if that helps.</li>
+	<li><strong>Review.</strong> You get a name, a one-line summary, the code, the paths it runs on, what it reads, and every other site it talks to. Nothing runs before you say so.</li>
+	<li><strong>Run it.</strong> &quot;Try it now&quot; runs it on the page in front of you. &quot;Keep it on&quot; loads it every time you visit.</li>
+	<li><strong>Change, undo, share.</strong> Ask for changes in plain words. Every build is a version, so one click goes back. A share link lets a teammate install the same feature.</li>
+</ol>
+
+<h3>In the page, not beside it</h3>
+
+<p>There are no iframes and no overlay app. A feature is a real element in the site's own page: a button in the toolbar, a column in the table, a panel in the sidebar.</p>
+
+<p>That is possible because browsers now have a supported way for an extension to run code the person approved: the <code>userScripts</code> API. You flip one switch for the extension (&quot;Allow User Scripts&quot;), and features you keep are registered for the one site they were built for.</p>
+
+<p>Because the feature runs where you are signed in, a plain <code>fetch('/api/orders')</code> inside it carries your session. There are no API keys to paste and no OAuth app to register with the vendor.</p>
+
+<h3>A backend is included</h3>
+
+<p>A script alone can only rearrange what is on the page. Each feature also gets a small backend, hosted on c0mpute:</p>
+
+<ul>
+	<li><code>fa.store</code>: values saved for you, the same in every browser you use.</li>
+	<li><code>fa.shared</code>: values shared by everyone who installs the feature. Comments, votes, counters.</li>
+	<li><code>fa.ai(prompt)</code>: a short answer from a language model.</li>
+	<li><code>fa.fetch(url)</code>: another site, but only hosts the feature declared, and sent without your cookies.</li>
+</ul>
+
+<h3>What leaves the page</h3>
+
+<p>When you ask for a feature, feature.agent sends your request and the structure of the page: tags, ids, classes, and the labels of buttons, links and headings. It never reads what you typed into a form or the text in the page body. We test that: a page with a filled-in search box and a table of customer emails goes in, and none of it appears in what the model receives.</p>
+
+<p>Generated code is parsed and screened before you see it. No <code>eval</code>, no injected scripts, and any other host it names must be declared and is shown to you in the review step. That is a review aid, not a sandbox. Treat a feature like any script you install: read it, then turn it on.</p>
+
+<h3>Put it in your own extension</h3>
+
+<p>feature.agent is also a drop-in widget. If you build a web extension, the builder, the review step and the runtime are three plain files and one line in your service worker:</p>
+
+<pre><code class="language-js">import { installFeatureAgent } from './feature-agent/background.js';
+installFeatureAgent();</code></pre>
+
+<p>The manifest snippet is in the <a href="https://feature.agent.pit.world/docs#widget">docs</a>.</p>
+
+<h3>API, MCP, CLI</h3>
+
+<p>Everything the panel does is also an API call, an MCP tool for your AI agent, and a command:</p>
+
+<pre><code class="language-sh">curl -fsSL https://feature.agent.pit.world/install.sh | sh
+feature-agent build https://example.com/orders &quot;add a CSV export button above the table&quot; --on
+feature-agent export &lt;id&gt;     # standalone userscript for Tampermonkey</code></pre>
+
+<h3>Pricing</h3>
+
+<ul>
+	<li><strong>Trial:</strong> 30 days, 25 features a day. No credit card, no email.</li>
+	<li><strong>Free:</strong> 3 features a day after the trial, forever. Everything you built keeps running.</li>
+	<li><strong>Pro:</strong> $9 for 30 days or $79 for a year, 100 features a day, paid with crypto through CoinPay. Nothing renews by itself.</li>
+</ul>
+
+<h3>What to expect today</h3>
+
+<p>The code is written by open models on the c0mpute peer network first, with a hosted model as the fallback when the network is busy. A small open model gets a simple feature right in about 15 seconds and sometimes forgets a detail, like a button label. That is what &quot;Change it&quot; is for. The extension is a download you load yourself for now; it is not in a browser store yet.</p>
+
+<p>Get it at <a href="https://feature.agent.pit.world/">feature.agent.pit.world</a>. The source is on <a href="https://github.com/profullstack/feature.agent">GitHub</a>.</p>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Find me: <a rel="me" href="https://defcon.social/@chovy">Mastodon</a> &middot;
+<a rel="me" href="https://github.com/ralyodio">GitHub</a> &middot;
+<a rel="me" href="mailto:anthony@profullstack.com">email</a></p>
+
+</article>
+
+<script data-site="099436d8-e1b1-4b4e-bc04-b3fbff5c4ead" src="https://crawlproof.com/stats.js" async></script>
+<script src="https://crawlproof.com/ad.js" async></script>
+
+</body>
+</html>
