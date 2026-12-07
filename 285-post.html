@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I put 72 static sites on a p2p network instead of a server &mdash; Chovy's Blog</title>
+<link rel="canonical" href="https://dev.profullstack.com/~anthony/blog/285-post.html">
+<link rel="alternate" type="application/rss+xml" title="Chovy's Blog" href="feed.xml">
+<meta name="date" content="2026-12-07T06:43:45Z">
+<meta name="description" content="c0mpute hosting publishes a folder as a website with three self-healing copies on network nodes. Measured today: 92 seconds to three copies, 64 seconds for an update, free up to 64 GiB a site.">
+</head>
+<body>
+
+<article>
+
+<h1>I put 72 static sites on a p2p network instead of a server</h1>
+
+<p><em>2026-12-07, by Anthony &ldquo;chovy&rdquo; Ettinger.</em></p>
+
+<p><small><strong>How this was written:</strong> drafted with an AI assistant from my own notes, then edited by me.</small></p>
+
+<aside data-cp-ad data-slot="50ba73a3-22b6-4264-9b2d-7f866759e287" data-format="text_link"></aside>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>I had 72 small sites to put somewhere. The box I would normally use had filled its disk twice in three days, and both times everything on it answered 503.</p>
+
+<p>What was wrong with &quot;one more server&quot;:</p>
+
+<ul>
+	<li>one disk, so one full disk takes every site down</li>
+	<li>one copy, so a restart is an outage</li>
+	<li>72 vhosts and a deploy script to keep in step</li>
+</ul>
+
+<p>What I wanted instead:</p>
+
+<ul>
+	<li>publish a folder with one command</li>
+	<li>more than one copy, kept without me</li>
+	<li>the same URL on every update</li>
+	<li>free for small sites</li>
+</ul>
+
+<h3>The aim</h3>
+
+<p><a href="https://c0mpute.com/solutions/hosting">c0mpute hosting</a> takes a folder of static files and hands it to hosting nodes on the c0mpute network. Three nodes each keep a full copy. If one goes away, another node picks the copy up. Any gateway serves the site at <code>/s/&lt;site_id&gt;/</code>, and a custom domain works once it points at a gateway and carries one TXT record.</p>
+
+<p>The limit: static files only. No server code, no database. A folder of files is the one thing any node can hold and serve without running my code, so that is all this does. A site is free up to 64 GiB.</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/c0mpute-hosting-page-20261207.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The c0mpute hosting page: install, then one publish command</a></p>
+
+<h3>The test</h3>
+
+<p>To get numbers for this post I published a two-file site today and timed it with <code>time</code>.</p>
+
+<pre><code>$ c0mpute hosting publish ./site --name three-copies-demo
+published three-copies-demo (2 files, 0.00 GiB) as site daef65d87d6440402de8
+  1/3 network copies
+  2/3 network copies
+  3/3 network copies
+copies:  3/3
+url:     https://gateway.c0mpute.com/s/daef65d87d6440402de8/</code></pre>
+
+<p>92 seconds from Enter to three copies. Then I changed one line and ran the same command again: 64 seconds, same URL. One <code>curl</code> of the page from the gateway took 0.13 seconds.</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/c0mpute-demo-site-20261207.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The demo site, served from the network</a></p>
+
+<p>It is still up: <a href="https://gateway.c0mpute.com/s/daef65d87d6440402de8/">gateway.c0mpute.com/s/daef65d87d6440402de8</a></p>
+
+<h4>👉 72 sites, three copies each, no server to rent</h4>
+
+<p>92 seconds times 72 sites is 110 minutes one at a time. We publish three at a time, so about 37 minutes for all of them. The bill is $0, because every one is far under 64 GiB.</p>
+
+<p>The 92 and 64 seconds are measured, today, on a two-file site. The 72-site totals are multiplication, not a stopwatch.</p>
+
+<p>When I ran <code>c0mpute hosting ls</code> this morning the gateway listed 686 sites.</p>
+
+<h3>Other things that bit me</h3>
+
+<h4>🟣 The update that never showed up</h4>
+
+<p>The daily rebuild ran publish with <code>--wait-secs 30</code>. The command gave up before any node had copied the new version, so the gateways kept serving yesterday's build and nothing looked wrong. Now it waits 300. This tells you if you are looking at an old version:</p>
+
+<pre><code class="language-sh">curl -sI https://your-site.example/ | grep x-c0mpute-stale</code></pre>
+
+<p><code>x-c0mpute-stale: 1</code> means old. No output means current.</p>
+
+<h4>🔵 Who owns the site</h4>
+
+<p>A site is signed by the key that published it. I published the first batch from a box with no account on it, so that machine's key owned all 72. When that box ran out of room, the sites had to move to another machine's key. Read the <code>owner:</code> line in the publish output before you publish 72 of anything.</p>
+
+<h4>🟢 A full disk says no</h4>
+
+<p>A node keeps 20 GiB free and refuses new copies below that: <code>storage full: keeping 20 GiB free</code>. It is the right call, and it is confusing the first time, because the node is up and everything else on it works.</p>
+
+<h3>Try it</h3>
+
+<pre><code class="language-sh">curl -fsSL https://c0mpute.com/install.sh | sh
+c0mpute hosting publish ./public --name my-site</code></pre>
+
+<p>It prints a URL when the third copy lands. c0mpute is open source (MIT): <a href="https://c0mpute.com/solutions/hosting">c0mpute.com</a>.</p>
+
+<p>Next test: stop one of the three nodes and time the repair.</p>
+
+<p>Ninety-two seconds is a long time to watch a counter go from 1/3 to 3/3. I watched it anyway.</p>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Find me: <a rel="me" href="https://defcon.social/@chovy">Mastodon</a> &middot;
+<a rel="me" href="https://github.com/ralyodio">GitHub</a> &middot;
+<a rel="me" href="mailto:anthony@profullstack.com">email</a></p>
+
+</article>
+
+<script data-site="099436d8-e1b1-4b4e-bc04-b3fbff5c4ead" src="https://crawlproof.com/stats.js" async></script>
+<script src="https://crawlproof.com/ad.js" async></script>
+
+</body>
+</html>
