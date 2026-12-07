@@ -9,15 +9,33 @@
 		<managingEditor>anthony@profullstack.com (Anthony Ettinger)</managingEditor>
 		<webMaster>anthony@profullstack.com (Anthony Ettinger)</webMaster>
 		<generator>build-feed.mjs</generator>
-		<lastBuildDate>Mon, 07 Dec 2026 06:43:45 GMT</lastBuildDate>
+		<lastBuildDate>Mon, 07 Dec 2026 09:46:32 GMT</lastBuildDate>
 
 		<item>
-			<title>I put 72 static sites on a p2p network instead of a server</title>
+			<title>Got a NAS with terabytes of headroom? Rent it out on c0mpute (honest numbers)</title>
+			<link>https://dev.profullstack.com/~anthony/blog/287-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/287-post.html</guid>
+			<pubDate>Mon, 07 Dec 2026 09:46:32 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>If you run a NAS for Plex or Jellyfin, you probably bought drives ahead of need. Most of us did. That headroom sits there spinning for years before the collection catches up.</description>
+		</item>
+
+		<item>
+			<title>A Postgres database on a peer-to-peer network: what it costs, how it scales, what broke</title>
+			<link>https://dev.profullstack.com/~anthony/blog/286-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/286-post.html</guid>
+			<pubDate>Mon, 07 Dec 2026 08:47:00 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>c0mpute runs Postgres 17 with pgvector and PostGIS as copies on network nodes, billed by the hour and resized by itself. Real numbers: 52 hours for $0.0145, a resize in under four minutes, and the gotchas.</description>
+		</item>
+
+		<item>
+			<title>Static files were the easy part: hosting an app with a real backend on c0mpute</title>
 			<link>https://dev.profullstack.com/~anthony/blog/285-post.html</link>
 			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/285-post.html</guid>
 			<pubDate>Mon, 07 Dec 2026 06:43:45 GMT</pubDate>
 			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>c0mpute hosting publishes a folder as a website with three self-healing copies on network nodes. Measured today: 92 seconds to three copies, 64 seconds for an update, free up to 64 GiB a site.</description>
+			<description>c0mpute Apps runs a container with a server, a database file, secrets and a health check on network nodes. What a real deploy looked like today, and the four things that bit me.</description>
 		</item>
 
 		<item>
@@ -81,24 +99,6 @@
 			<pubDate>Sun, 22 Nov 2026 12:19:36 GMT</pubDate>
 			<dc:creator>Anthony Ettinger</dc:creator>
 			<description>An AI agent closed six issues, shipped three releases and fixed checkout while I clicked a CAPTCHA. The typing is gone. Knowing whether to push the button is the job now, and that comes from scar tissue.</description>
-		</item>
-
-		<item>
-			<title>Post-mortem: how an attacker got a shell through our Postgres</title>
-			<link>https://dev.profullstack.com/~anthony/blog/277-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/277-post.html</guid>
-			<pubDate>Fri, 20 Nov 2026 02:33:41 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>A leaked SSH key, a Docker port that skipped the firewall, and a lockdown that did not survive a reboot. What happened on one of our build boxes and what we changed.</description>
-		</item>
-
-		<item>
-			<title>Software Engineering in the Agentic Era is on Gumroad</title>
-			<link>https://dev.profullstack.com/~anthony/blog/276-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/276-post.html</guid>
-			<pubDate>Wed, 18 Nov 2026 14:54:56 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>Software Engineering in the Agentic Era is now a Gumroad download: PDF, EPUB, HTML and Markdown, pay what you want from $5.</description>
 		</item>
 	</channel>
 </rss>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Got a NAS with terabytes of headroom? Rent it out on c0mpute (honest numbers) &mdash; Chovy's Blog</title>
+<link rel="canonical" href="https://dev.profullstack.com/~anthony/blog/287-post.html">
+<link rel="alternate" type="application/rss+xml" title="Chovy's Blog" href="feed.xml">
+<meta name="date" content="2026-12-07T09:46:32Z">
+<meta name="description" content="If you run a NAS for Plex or Jellyfin, you probably bought drives ahead of need. Most of us did. That headroom sits there spinning for years before the collection catches up.">
+</head>
+<body>
+
+<article>
+
+<h1>Got a NAS with terabytes of headroom? Rent it out on c0mpute (honest numbers)</h1>
+
+<p><em>2026-12-07, by Anthony &ldquo;chovy&rdquo; Ettinger.</em></p>
+
+<p><small><strong>How this was written:</strong> drafted with an AI assistant from my own notes, then edited by me.</small></p>
+
+<aside data-cp-ad data-slot="50ba73a3-22b6-4264-9b2d-7f866759e287" data-format="text_link"></aside>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>If you run a NAS for Plex or Jellyfin, you probably bought drives ahead of need. Most of us did. That headroom sits there spinning for years before the collection catches up.</p>
+
+<p>c0mpute lets you rent that headroom out to people who need storage, and get paid for the bytes they actually keep on your box. This post is the honest version: what it pays, what it does not, and how to set it up on Unraid, TrueNAS, Umbrel, CasaOS or a plain Linux box.</p>
+
+<h3>What you are selling</h3>
+
+<p>c0mpute is a peer-to-peer network of ordinary computers. One of the things it sells is storage:</p>
+
+<ul>
+	<li>Buyers pay <strong>$0.004 per GiB per month for each copy</strong> of their data.</li>
+	<li>Every file is kept as <strong>3 copies on 3 different operators' machines</strong>. If your node drops off, the network rebuilds that copy somewhere else, so your home internet going down does not lose anyone's data.</li>
+	<li>Nodes are <strong>challenged to prove they still hold the bytes</strong> before they are paid. No proof, no payout. Nobody gets paid for disk they do not actually have.</li>
+	<li>Private files are <strong>sealed with AES-256-GCM on the buyer's machine</strong> before upload. As an operator you hold ciphertext you cannot read.</li>
+	<li>c0mpute keeps a 5% market fee. Payouts go to your CoinPay account. There is no token and no coin, ever.</li>
+</ul>
+
+<h3>The numbers, without the hype</h3>
+
+<p>At $0.004 per GiB-month, a copy of 1 TiB stored on your node is about <strong>$4.10 a month</strong> before the 5% fee. 10 TiB actually filled by buyers is about $41 a month.</p>
+
+<p>The important word is <em>filled</em>. You earn for bytes buyers store, not for free space you offer. The network is young and buyer demand is small today. If you offer 200 TB tomorrow you will not wake up to 200 TB of revenue. You get a share of what buyers are storing, and that share grows as demand does. Treat it as power money for drives you already own, not as income.</p>
+
+<p>If that sounds too small to bother with, that is a fair call. If you have the headroom anyway, it costs one command to find out.</p>
+
+<h3>&quot;I don't want strangers' files on my array&quot;</h3>
+
+<p>Reasonable. Two answers:</p>
+
+<ol>
+	<li>Storage is ciphertext. Run the node with <code>--services storage</code> and it only keeps other people's encrypted data. You never hold anything you can read.</li>
+	<li>Hosting (serving public static sites) is a separate service. Leave it off if you do not want to serve plain files.</li>
+</ol>
+
+<p>You also set the size. The installer offers a quarter of your free space, capped at 100 GiB, unless you tell it more. Your collection stays yours.</p>
+
+<h3>Bandwidth and drive wear</h3>
+
+<p>Storage is mostly write once, read rarely. Uploads to your node are what fill it; reads happen when the owner fetches a file or a lost copy has to be rebuilt. If you are on a metered connection, start with a small cap and watch your node on c0mpute.com/nodes before you raise it.</p>
+
+<h3>Set it up</h3>
+
+<p>Plain Linux box, or a NAS that gives you a shell:</p>
+
+<pre><code class="language-sh">curl -fsSL https://c0mpute.com/operator.sh -o operator.sh
+bash operator.sh --services storage --hosting-gib 2048 --yes</code></pre>
+
+<p>That offers 2 TiB for encrypted storage only. Raise <code>--hosting-gib</code> when you are comfortable. Leave out <code>--services</code> and it turns on everything your hardware supports (AI jobs, hosting, desktop rentals) for more ways to earn.</p>
+
+<p>Prefer an app store? c0mpute is in a community store for <strong>Umbrel</strong>, a source for <strong>CasaOS</strong>, and a template for <strong>Unraid</strong>: <a href="https://github.com/profullstack/c0mpute-appstore">github.com/profullstack/c0mpute-appstore</a>.</p>
+
+<p>Then link the node to your c0mpute account and set your CoinPay payout.</p>
+
+<ul>
+	<li>Live nodes and what they earn: <a href="https://c0mpute.com/nodes">https://c0mpute.com/nodes</a></li>
+	<li>Estimate for your hardware: <a href="https://c0mpute.com/estimates">https://c0mpute.com/estimates</a></li>
+	<li>Store apps: <a href="https://github.com/profullstack/c0mpute-appstore">https://github.com/profullstack/c0mpute-appstore</a></li>
+</ul>
+
+<p>If you hoard data, you already understand redundancy better than most cloud vendors. This is the same idea spread across people instead of one company's datacenter, and you get paid for being one of the three copies.</p>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Find me: <a rel="me" href="https://defcon.social/@chovy">Mastodon</a> &middot;
+<a rel="me" href="https://github.com/ralyodio">GitHub</a> &middot;
+<a rel="me" href="mailto:anthony@profullstack.com">email</a></p>
+
+</article>
+
+<script data-site="099436d8-e1b1-4b4e-bc04-b3fbff5c4ead" src="https://crawlproof.com/stats.js" async></script>
+<script src="https://crawlproof.com/ad.js" async></script>
+
+</body>
+</html>
