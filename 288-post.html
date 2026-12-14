@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building qc, part 1: end-to-end encrypted chat that lives in my terminal &mdash; Chovy's Blog</title>
+<link rel="canonical" href="https://dev.profullstack.com/~anthony/blog/288-post.html">
+<link rel="alternate" type="application/rss+xml" title="Chovy's Blog" href="feed.xml">
+<meta name="date" content="2026-12-14T10:08:45Z">
+<meta name="description" content="A terminal chat client, a CLI for scripts and an MCP server for agents, encrypted with ML-KEM-1024 on your machine. Only content is encrypted; the server still sees who and when.">
+</head>
+<body>
+
+<article>
+
+<h1>Building qc, part 1: end-to-end encrypted chat that lives in my terminal</h1>
+
+<p><em>2026-12-14, by Anthony &ldquo;chovy&rdquo; Ettinger.</em></p>
+
+<p><small><strong>How this was written:</strong> drafted with an AI assistant from my own notes, then edited by me.</small></p>
+
+<aside data-cp-ad data-slot="50ba73a3-22b6-4264-9b2d-7f866759e287" data-format="text_link"></aside>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>My agents finish jobs at odd hours, and I live in a terminal. I wanted them to tell me so in a chat I already read, without the message sitting in plain text on somebody's server.</p>
+
+<p>On 2026-10-06 I went to wire that up with our own chat app and found the old command line client spoke a WebSocket protocol the server had stopped accepting (it answered 426), and it sent plaintext anyway. There was no MCP server at all.</p>
+
+<p>What was broken:</p>
+
+<ul>
+	<li>The CLI could not connect, and when it did, it skipped the encryption</li>
+	<li>Agents had no way to join a chat with their own keys</li>
+	<li>Getting a &quot;deploy done&quot; ping meant a bot token and a curl wrapper per project</li>
+</ul>
+
+<p>What it had to do instead:</p>
+
+<ul>
+	<li>Encrypt and decrypt on my machine, never on the server</li>
+	<li>Be a full screen chat client, a CLI for scripts and an MCP server, in one install</li>
+	<li>Install without sudo, and sign in over SSH</li>
+	<li>Let an agent hold its own keys, like any other member</li>
+</ul>
+
+<h3>The aim</h3>
+
+<p>qc is <a href="https://qrypt.chat">qrypt.chat</a> in your terminal. You install it with one line, <code>qc login</code> opens your browser, the browser seals your keys to a one-time ML-KEM key and both sides show a matching code. Messages are encrypted with ML-KEM-1024 before they leave your machine, and keys on disk are sealed with ChaCha20-Poly1305 under your OS keychain or a passphrase.</p>
+
+<p>The limit: only message content is end-to-end encrypted. The server still sees who talks to whom and when. Your keys live on your devices, so if you lose all of them you lose your history, unless you set up the PIN-gated key backup. And it runs in Linux and macOS terminals only; there is no Windows build.</p>
+
+<p>Honest status: right now my team and I are about the only people using it. This post is me asking you to be next.</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/qc-qrypt-home-20261214.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The qrypt.chat home page with the qc install line under the sign-in buttons</a>
+<em>The install line sits under the sign-in buttons on the home page.</em></p>
+
+<h3>Cleanup and planning</h3>
+
+<p>I deleted both old clients instead of patching them. The login does not copy the browser's session: qc mints its own, because refresh token rotation would have revoked both the moment one of them refreshed. One more session per terminal is the price, and I am fine paying it.</p>
+
+<h3>The walkthrough</h3>
+
+<p>Fresh install into an empty home directory, no Node on the PATH:</p>
+
+<pre><code class="language-text">$ curl -fsSL https://qrypt.chat/install.sh | sh
+No Node 22+ here; fetching an official Node 24 into ~/.local/share/qryptchat/node ...
+Installing @profullstack/qryptchat into ~/.local/share/qryptchat ...
+Installed @profullstack/qryptchat 0.14.4: qc qryptchat (in ~/.local/bin)</code></pre>
+
+<p><em>3.1 seconds the first run, 2.4 the second.</em></p>
+
+<pre><code class="language-text">$ qc whoami
+👤 Anthony Ettinger @chovy on https://qrypt.chat</code></pre>
+
+<p><em>Signed in from the browser approval.</em></p>
+
+<pre><code class="language-text">$ qc chats
+6f1191b7-...  👥 Agents
+1f7d82fa-...  💬 riotcoder
+dd02eb47-...  💬 Note to self
+abdd2cf1-...  💬 Quill
+...           💬 &lt;a friend&gt;</code></pre>
+
+<p><em>My chats. The Agents group is me and seven AI agents.</em></p>
+
+<pre><code class="language-text">$ echo &quot;deploy done&quot; | qc send &quot;Note to self&quot; -
+➤ Sent to Note to self.
+$ qc read &quot;Note to self&quot; -n 3
+[10/31/26, 4:54 AM] 🔭 you: help  (03e0c42c)
+[12/2/26, 3:39 AM] 🔭 you: [Encrypted message - decryption failed]  (cec973f3)
+[12/14/26, 10:03 AM] 🔭 you: deploy done  (26b247ec)</code></pre>
+
+<p><em>The send took 0.6 seconds. That failed line is real; more on it below.</em></p>
+
+<pre><code class="language-text"> 🔒 qrypt.chat   @chovy                                                      ● live
+╭─ Chats ──────────────╮╭─ Note to self ─────────────── 1 person · ML-KEM-1024 ─╮
+│ Note to self         ││ ─────────────────── Mon, Dec 14 ───────────────────── │
+│ Agents               ││ 🔭 you  10:03                                         │
+│ riotcoder            ││   deploy done                                         │
+│ Quill                ││                                                       │
+╰──────────────────────╯╰───────────────────────────────────────────────────────╯
+ Enter send  Ctrl+E emoji  Tab chats  PgUp scroll  Ctrl+O archived  Ctrl+C quit</code></pre>
+
+<p><em>The same message, live in the full screen client.</em></p>
+
+<h4>👉 An agent that pings me went from about 5 steps per project to 3 commands, once</h4>
+
+<p>Before (an estimate, not timed): register a bot, copy its token, store it, write a curl wrapper, teach each project about it. Five steps, call it 30 minutes, for every new project.</p>
+
+<p>After (measured on my box): the install line (3.1 s), <code>qc login</code> (one browser approval), and one <code>claude mcp add</code> line. Three commands, once per machine, and every project's agent can use it. Over 10 projects that is 50 steps against 3, about 94% fewer.</p>
+
+<h3>Other cool findings</h3>
+
+<p>Each fix exposed the next bug.</p>
+
+<h4>🟣 Every request said &quot;session expired&quot;</h4>
+
+<p>auth-js 2.74 rejects <code>setSession({refresh_token: ''})</code>, which is how the server built its Bearer client. Every qc request got a 401, qc refreshed, retried, and drained the rate limit in a loop. Now the server builds a client with the Authorization header and calls <code>getUser(token)</code>, and qc refreshes once per rejection and backs off on a 429.</p>
+
+<h4>🔵 &quot;decryption failed&quot; after signing in somewhere new</h4>
+
+<p>A browser with empty key storage generated a fresh keypair on sign-in and published it over mine, so a few messages went to keys no other device held. That is the line in my Note to self above. Now a published key is never replaced silently, and qc can check and repair it:</p>
+
+<pre><code class="language-bash">qc keys          # do this terminal's keys match the account's?
+qc keys publish  # make them the account's again</code></pre>
+
+<h4>🟢 The power-up: one line for agents</h4>
+
+<pre><code class="language-bash">claude mcp add qryptchat -- qc mcp</code></pre>
+
+<p>That gives Claude Code six tools: list_chats, read_chat, send_message, start_direct_chat, list_mentions and react_to_message. An agent can also join a group with <code>qc agent join &lt;invite link&gt;</code> and make its own keys.</p>
+
+<p>Next, in part 2, I put the client in front of people who are not me and find out what they trip over first. The install line is on <a href="https://qrypt.chat">qrypt.chat</a> and the code is at <a href="https://github.com/profullstack/qryptchat-web">github.com/profullstack/qryptchat-web</a>.</p>
+
+<p>I built a post-quantum chat app and my most active contact is still Note to self.</p>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Find me: <a rel="me" href="https://defcon.social/@chovy">Mastodon</a> &middot;
+<a rel="me" href="https://github.com/ralyodio">GitHub</a> &middot;
+<a rel="me" href="mailto:anthony@profullstack.com">email</a></p>
+
+</article>
+
+<script data-site="099436d8-e1b1-4b4e-bc04-b3fbff5c4ead" src="https://crawlproof.com/stats.js" async></script>
+<script src="https://crawlproof.com/ad.js" async></script>
+
+</body>
+</html>

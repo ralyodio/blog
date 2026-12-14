@@ -9,7 +9,16 @@
 		<managingEditor>anthony@profullstack.com (Anthony Ettinger)</managingEditor>
 		<webMaster>anthony@profullstack.com (Anthony Ettinger)</webMaster>
 		<generator>build-feed.mjs</generator>
-		<lastBuildDate>Mon, 07 Dec 2026 09:46:32 GMT</lastBuildDate>
+		<lastBuildDate>Mon, 14 Dec 2026 10:08:46 GMT</lastBuildDate>
+
+		<item>
+			<title>Building qc, part 1: end-to-end encrypted chat that lives in my terminal</title>
+			<link>https://dev.profullstack.com/~anthony/blog/288-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/288-post.html</guid>
+			<pubDate>Mon, 14 Dec 2026 10:08:45 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>A terminal chat client, a CLI for scripts and an MCP server for agents, encrypted with ML-KEM-1024 on your machine. Only content is encrypted; the server still sees who and when.</description>
+		</item>
 
 		<item>
 			<title>Got a NAS with terabytes of headroom? Rent it out on c0mpute (honest numbers)</title>
@@ -90,15 +99,6 @@
 			<pubDate>Sun, 22 Nov 2026 18:30:00 GMT</pubDate>
 			<dc:creator>Anthony Ettinger</dc:creator>
 			<description>A teammate in Nigeria gets paid in dollars through a consumer app that only works for one corridor. We are building the same thing into CoinPay for every country we can, without ever holding anyone's money.</description>
-		</item>
-
-		<item>
-			<title>I am now a button pusher</title>
-			<link>https://dev.profullstack.com/~anthony/blog/278-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/278-post.html</guid>
-			<pubDate>Sun, 22 Nov 2026 12:19:36 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>An AI agent closed six issues, shipped three releases and fixed checkout while I clicked a CAPTCHA. The typing is gone. Knowing whether to push the button is the job now, and that comes from scar tissue.</description>
 		</item>
 	</channel>
 </rss>
