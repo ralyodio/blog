@@ -9,7 +9,16 @@
 		<managingEditor>anthony@profullstack.com (Anthony Ettinger)</managingEditor>
 		<webMaster>anthony@profullstack.com (Anthony Ettinger)</webMaster>
 		<generator>build-feed.mjs</generator>
-		<lastBuildDate>Mon, 14 Dec 2026 10:08:46 GMT</lastBuildDate>
+		<lastBuildDate>Tue, 15 Dec 2026 06:18:34 GMT</lastBuildDate>
+
+		<item>
+			<title>pit.world/games: a page for every game, karma for every review</title>
+			<link>https://dev.profullstack.com/~anthony/blog/289-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/289-post.html</guid>
+			<pubDate>Tue, 15 Dec 2026 06:18:34 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>pit.world/games is a directory of free browser games, and as of today every game on it has its own page where signed-in players rate it, upvote it and write threaded reviews.</description>
+		</item>
 
 		<item>
 			<title>Building qc, part 1: end-to-end encrypted chat that lives in my terminal</title>
@@ -90,15 +99,6 @@
 			<pubDate>Wed, 25 Nov 2026 12:56:00 GMT</pubDate>
 			<dc:creator>Anthony Ettinger</dc:creator>
 			<description>A startup used to need $2M, six engineers and two years to ship a product. Last Saturday I shipped one before dinner. Here are the real numbers, how the work actually runs, and what it costs.</description>
-		</item>
-
-		<item>
-			<title>A US bank account for everyone who isn’t American</title>
-			<link>https://dev.profullstack.com/~anthony/blog/279-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/279-post.html</guid>
-			<pubDate>Sun, 22 Nov 2026 18:30:00 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>A teammate in Nigeria gets paid in dollars through a consumer app that only works for one corridor. We are building the same thing into CoinPay for every country we can, without ever holding anyone's money.</description>
 		</item>
 	</channel>
 </rss>
