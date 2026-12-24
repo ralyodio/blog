@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 lines, ten app projects: building Tavi, part 1 &mdash; Chovy's Blog</title>
+<link rel="canonical" href="https://dev.profullstack.com/~anthony/blog/292-post.html">
+<link rel="alternate" type="application/rss+xml" title="Chovy's Blog" href="feed.xml">
+<meta name="date" content="2026-12-24T10:44:34Z">
+<meta name="description" content="One 11-line file becomes a CLI, web app, desktop app, iPhone and Android app, API and MCP server. What it generates, what it cannot do, and what broke.">
+</head>
+<body>
+
+<article>
+
+<h1>11 lines, ten app projects: building Tavi, part 1</h1>
+
+<p><em>2026-12-24, by Anthony &ldquo;chovy&rdquo; Ettinger.</em></p>
+
+<p><small><strong>How this was written:</strong> drafted with an AI assistant from my own notes, then edited by me.</small></p>
+
+<aside data-cp-ad data-slot="50ba73a3-22b6-4264-9b2d-7f866759e287" data-format="text_link"></aside>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p><strong>How this was written:</strong> drafted with an AI assistant from my own project, and published under my name.</p>
+
+<p>This month I made a rule that every new project of mine ships everywhere: phone, desktop, web, terminal, API and MCP. Then I had to live with it, and the smallest tool I could think of already needed ten projects.</p>
+
+<p><strong>What was broken</strong></p>
+
+<ul>
+	<li>A word counter is one idea, and I was looking at Swift, Java, C, JavaScript and a service worker.</li>
+	<li>Every copy of the logic could drift from the others.</li>
+	<li>A coding agent could write all of it, and then I had to review all of it.</li>
+</ul>
+
+<p><strong>What I needed</strong></p>
+
+<ul>
+	<li>One source file for the logic and the screen.</li>
+	<li>Generated projects I can open, read and commit.</li>
+	<li>Something small enough that an agent can check its own work.</li>
+</ul>
+
+<h3>The aim</h3>
+
+<p><a href="https://tavi.pit.world">Tavi</a> is a small language with JavaScript-like syntax. It compiles to C and to WebAssembly, and wraps the result in a project for each platform. A program reads its input once and shows results. You get numeric arrays with map, filter and reduce. You do not get loop statements, mutation, recursion or networking. Keeping it that small keeps it checkable, by me and by an agent. If you need more, use a real JavaScript runtime.</p>
+
+<h3>The whole app</h3>
+
+<pre><code>import { screen, textInput, metric, progressBar, sampleButton, clearButton } from &quot;ui&quot;
+
+screen(&quot;Draft&quot;, &quot;A quiet place to write. Everything stays on this device.&quot;)
+const text = await textInput(&quot;Your draft&quot;)
+sampleButton(&quot;Try a sample&quot;, &quot;A short walk before breakfast always helps me find the first sentence.&quot;)
+clearButton(&quot;Clear&quot;)
+
+metric(&quot;Words&quot;, text.words())
+metric(&quot;Characters&quot;, text.length)
+metric(&quot;UTF-8 bytes&quot;, text.bytes().length)
+progressBar(&quot;200 character goal&quot;, text.length, 200)</code></pre>
+
+<p><code>tavi new app draft</code> writes that file and the ten projects around it.</p>
+
+<p><strong>In the terminal:</strong></p>
+
+<pre><code>$ sh apps/cli/build.sh
+$ printf 'hello tavi world' | apps/cli/draft
+Words: 3
+Characters: 16
+UTF-8 bytes: 16
+200 character goal: 8</code></pre>
+
+<p><strong>In the browser</strong>, installable and offline:</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/tavi-web-20261224.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The same file as a web app</a></p>
+
+<p><strong>As an API:</strong></p>
+
+<pre><code>$ curl -s localhost:8080/run -H 'content-type: application/json' -d '{&quot;input&quot;:&quot;hello tavi world&quot;}'
+{&quot;title&quot;:&quot;Draft&quot;,&quot;outputs&quot;:[{&quot;label&quot;:&quot;Words&quot;,&quot;value&quot;:3},{&quot;label&quot;:&quot;Characters&quot;,&quot;value&quot;:16},{&quot;label&quot;:&quot;UTF-8 bytes&quot;,&quot;value&quot;:16},{&quot;label&quot;:&quot;200 character goal&quot;,&quot;value&quot;:8}]}</code></pre>
+
+<p><strong>As an MCP server</strong>, where it shows up as a <code>run</code> tool:</p>
+
+<pre><code>$ claude mcp add --transport stdio draft -- node &quot;$PWD/apps/mcp/server.mjs&quot;</code></pre>
+
+<p><strong>On the desktop</strong>, a GTK window (the Mac version is SwiftUI):</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/tavi-desktop-20261224.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The same file as a Linux desktop app</a></p>
+
+<p><strong>On an iPhone</strong>, in the simulator:</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/tavi-ios-20261224.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The same file as an iOS app</a></p>
+
+<p><strong>On Android</strong>, in the emulator:</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/tavi-android-20261224.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The same file as an Android app</a></p>
+
+<p>I pressed &quot;Try a sample&quot; in all four. Each one said 12 words, 70 characters, 35%.</p>
+
+<p><strong>Or with no install at all</strong>, in the playground:</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/tavi-playground-20261224.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The Tavi playground</a></p>
+
+<h3>11 lines in, 3,534 lines I did not write</h3>
+
+<p>I counted the source in the generated projects: 763 for desktop, 443 for each of the three Linux desktops, 408 for Android, 346 for iOS, 345 for the CLI, 156 for the API, 111 for the web app and 76 for MCP. That is 3,534 lines, not counting vendored packages, and some of it repeats between targets.</p>
+
+<p>The results stay small. The CLI builds in 0.13 seconds to a 22 KB binary. The WebAssembly module is 324 bytes. The Android debug APK is 80 KB.</p>
+
+<h3>Gotchas</h3>
+
+<p><strong>The release that was half old.</strong> I put a 60 second cache in front of the site. Pages were fresh after a release, but the installer, checksums and Git mirror could stay old for an hour, because the server behind it sent a different max-age for everything that was not HTML. Now every file gets 60 seconds and the deploy refreshes them all. Check one file of each type on your own site:</p>
+
+<pre><code>for p in / /app.js /install.sh; do curl -sI &quot;https://example.com$p&quot; | grep -i cache-control; done</code></pre>
+
+<p><strong>Ten targets is really eight.</strong> KDE, GNOME and Xfce share one GTK 3 shell with a different launcher and title bar. They are not Qt or libadwaita apps.</p>
+
+<p><strong>Phones still need the phone tools.</strong> Tavi writes the Xcode and Gradle projects. Xcode and the Android SDK build them, and signing is still yours.</p>
+
+<h3>Try it</h3>
+
+<pre><code>claude mcp add --transport http tavi https://tavi.pit.world/mcp</code></pre>
+
+<p>No account. Ask your agent to write a Tavi program that counts the words and lines in a note, and run it. The source is MIT licensed at <a href="https://github.com/profullstack/tavi">github.com/profullstack/tavi</a>, and the playground is at <a href="https://tavi.pit.world/playground">tavi.pit.world/playground</a>.</p>
+
+<p>Next part: a tool somebody else asked for, on a phone I can hold. So far mine have only run in simulators.</p>
+
+<p>The word counter says this post is too long.</p>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Find me: <a rel="me" href="https://defcon.social/@chovy">Mastodon</a> &middot;
+<a rel="me" href="https://github.com/ralyodio">GitHub</a> &middot;
+<a rel="me" href="mailto:anthony@profullstack.com">email</a></p>
+
+</article>
+
+<script data-site="099436d8-e1b1-4b4e-bc04-b3fbff5c4ead" src="https://crawlproof.com/stats.js" async></script>
+<script src="https://crawlproof.com/ad.js" async></script>
+
+</body>
+</html>

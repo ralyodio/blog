@@ -9,7 +9,34 @@
 		<managingEditor>anthony@profullstack.com (Anthony Ettinger)</managingEditor>
 		<webMaster>anthony@profullstack.com (Anthony Ettinger)</webMaster>
 		<generator>build-feed.mjs</generator>
-		<lastBuildDate>Tue, 15 Dec 2026 06:18:34 GMT</lastBuildDate>
+		<lastBuildDate>Thu, 24 Dec 2026 10:44:34 GMT</lastBuildDate>
+
+		<item>
+			<title>11 lines, ten app projects: building Tavi, part 1</title>
+			<link>https://dev.profullstack.com/~anthony/blog/292-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/292-post.html</guid>
+			<pubDate>Thu, 24 Dec 2026 10:44:34 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>One 11-line file becomes a CLI, web app, desktop app, iPhone and Android app, API and MCP server. What it generates, what it cannot do, and what broke.</description>
+		</item>
+
+		<item>
+			<title>I Want to Be the Warren Buffett of Open Source</title>
+			<link>https://dev.profullstack.com/~anthony/blog/291-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/291-post.html</guid>
+			<pubDate>Thu, 17 Dec 2026 16:48:14 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>I want to be the Warren Buffett of open source. Musk is how I pick what to build; Buffett is how I hold it: compounding, moats, a tiny head office, and never selling the thing that works.</description>
+		</item>
+
+		<item>
+			<title>I Want to Be the Elon Musk of Open Source</title>
+			<link>https://dev.profullstack.com/~anthony/blog/290-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/290-post.html</guid>
+			<pubDate>Thu, 17 Dec 2026 05:40:26 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>I want to be the Elon Musk of open source and the world's first trillionaire solopreneur. Why an absurd goal is more useful than a realistic one, and how I keep it from being a daydream.</description>
+		</item>
 
 		<item>
 			<title>pit.world/games: a page for every game, karma for every review</title>
@@ -72,33 +99,6 @@
 			<pubDate>Mon, 30 Nov 2026 12:56:16 GMT</pubDate>
 			<dc:creator>Anthony Ettinger</dc:creator>
 			<description>How to fine-tune a small language model on the c0mpute network with one command, how every run now records exactly how it was trained so anyone can train it again, and how to run a training node or a whole fleet of them.</description>
-		</item>
-
-		<item>
-			<title>The patch was the outage: what the NSA network going down teaches the rest of us</title>
-			<link>https://dev.profullstack.com/~anthony/blog/282-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/282-post.html</guid>
-			<pubDate>Wed, 25 Nov 2026 13:52:50 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>The NSA's classified network went down last week. It wasn't an attack: urgent patching for the AI-found PHP2Shell bugs left systems that wouldn't come back up. What happened, and how to patch without causing your own outage.</description>
-		</item>
-
-		<item>
-			<title>Reverse engineering with AI: the browser already handed you the source</title>
-			<link>https://dev.profullstack.com/~anthony/blog/281-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/281-post.html</guid>
-			<pubDate>Wed, 25 Nov 2026 13:15:00 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>An agent can read any website's minified code faster than you can open DevTools. Three real teardowns we did, what an AI read out of our own tracker, and an honest test of doing it on open models on c0mpute.</description>
-		</item>
-
-		<item>
-			<title>I’m a 1000x engineer now</title>
-			<link>https://dev.profullstack.com/~anthony/blog/280-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/280-post.html</guid>
-			<pubDate>Wed, 25 Nov 2026 12:56:00 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>A startup used to need $2M, six engineers and two years to ship a product. Last Saturday I shipped one before dinner. Here are the real numbers, how the work actually runs, and what it costs.</description>
 		</item>
 	</channel>
 </rss>
