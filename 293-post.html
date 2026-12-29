@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🥣 NicheDB&rsquo;s Goldilocks Score: critics plus fans, divided by two &mdash; Chovy's Blog</title>
+<link rel="canonical" href="https://dev.profullstack.com/~anthony/blog/293-post.html">
+<link rel="alternate" type="application/rss+xml" title="Chovy's Blog" href="feed.xml">
+<meta name="date" content="2026-12-29T18:16:05Z">
+<meta name="description" content="One number between the critics and the fans, both halves left on screen, and the comics blog that gave it a better voice.">
+</head>
+<body>
+
+<article>
+
+<h1>🥣 NicheDB&rsquo;s Goldilocks Score: critics plus fans, divided by two</h1>
+
+<p><em>2026-12-29, by Anthony &ldquo;chovy&rdquo; Ettinger.</em></p>
+
+<p><small><strong>How this was written:</strong> drafted with an AI assistant from my own notes, then edited by me.</small></p>
+
+<aside data-cp-ad data-slot="50ba73a3-22b6-4264-9b2d-7f866759e287" data-format="text_link"></aside>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Avengers: Doomsday sits at 39% with critics and 80% with fans. Two tabs, two numbers, and no idea which one to believe.</p>
+
+<p>That is how I pick most movies now, and it does not work:</p>
+
+<ul>
+	<li>Two numbers that disagree by 41 points tell me nothing</li>
+	<li>Each side says the other side is rigged</li>
+	<li>I end up doing the division in my head, per title, every time</li>
+	<li>Games and TV are the same fight on different sites</li>
+</ul>
+
+<p>What I wanted instead:</p>
+
+<ul>
+	<li>One number per title</li>
+	<li>Both halves still on screen, so I can see who dragged it</li>
+	<li>Movies, TV and games in one box</li>
+	<li>Something other sites can build on, not only mine</li>
+</ul>
+
+<h3>The aim</h3>
+
+<p>I added a Goldilocks Score to <a href="https://nichedb.dev/goldilocks">NicheDB</a>. You type a title. It finds the critics score and the audience score, adds them and divides by two. Today that covers 33,363 titles: 26,640 films, 1,419 TV series and 5,304 games.</p>
+
+<p>The limit: it is a plain average. It does not weight by how many reviews sit behind each half, and it does not try to detect review bombing. A title with five critic reviews counts the same as one with five hundred. I left it dumb on purpose, because the moment I add a secret weighting nobody can check the number against the two halves. Books and music are not in it at all: I have not found a critic score and a reader score for them that I am allowed to use.</p>
+
+<p>I mostly built it to stop arguing with myself in a browser tab.</p>
+
+<p>Then The Dork Review, a comics blog, put it on a page of their own and gave it a much better voice than I did.</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/goldilocks-01-dork-front-20261229.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The Dork Goldilocks Score page with a search box and a New in theaters card</a>
+<em>Their page. The carousel shows what is in theaters now.</em></p>
+
+<h3>Cleanup and planning</h3>
+
+<p>My version says &quot;Goldilocks 59.5%&quot;. Theirs says &quot;CRITICS BE LAME!&quot;. Same two numbers, and they decided what a 41 point gap means in their own words.</p>
+
+<p>That is the part I got right by accident: the score ships with both halves, so whoever shows it can have an opinion about the gap.</p>
+
+<h4>Their page, start to finish</h4>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/goldilocks-02-dork-which-20261229.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">Search for Doomsday returns four matching titles to pick from</a>
+<em>Type a word. If it matches several titles it asks which one.</em></p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/goldilocks-03-dork-doomsday-20261229.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">Avengers: Doomsday scores 60 percent with the verdict Critics be lame</a>
+<em>Critics 39%, fans 80%, score 60%. Verdict delivered.</em></p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/goldilocks-06-dork-mario-20261229.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The Super Mario Bros. Movie scores 77 percent, critics 58 and fans 95</a>
+<em>Fans 95%. The critics had a bad day.</em></p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/goldilocks-05-dork-starfield-20261229.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">Starfield scores 78 percent with the verdict Just right</a>
+<em>Games work too. A 14 point gap counts as &quot;JUST RIGHT!&quot;.</em></p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/goldilocks-07-dork-tv-20261229.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">Severance the TV series scores 88 percent with the verdict Just right</a>
+<em>And TV. Critics 95%, fans 80%.</em></p>
+
+<p>Try it: <a href="https://thedorkreview.blogspot.com/p/goldilocks-score.html">The Dork Goldilocks Score</a>.</p>
+
+<p>The same number is also a badge anyone can hotlink:</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/goldilocks-08-badge-20261229.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">A badge reading Goldilocks 59.5 percent, critics 39 percent, audience 80 percent</a>
+<em><code>https://nichedb.dev/goldilocks/badge/tt21357150.svg</code></em></p>
+
+<p>And it is one request, no key:</p>
+
+<pre><code class="language-sh">curl -s 'https://nichedb.dev/api/v1/goldilocks?q=starfield' \
+  | jq '.scores[0] | {title, goldilocks, critic: .critic.score, audience: .audience.score}'</code></pre>
+
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;Starfield&quot;,
+  &quot;goldilocks&quot;: 78,
+  &quot;critic&quot;: 85,
+  &quot;audience&quot;: 71
+}</code></pre>
+
+<p>That call came back in 0.16 seconds when I timed it today.</p>
+
+<h4>👉 A 20 title watchlist takes under 2 minutes instead of 15</h4>
+
+<p>By hand it is about 45 seconds a title: find the page, read two numbers, do the sum. Times 20 titles, that is 900 seconds, 15 minutes. With the lookup it is about 5 seconds a title including the typing, so 100 seconds. That is 89% less. The 0.16 seconds is measured. The 45 and the 5 are my estimates from doing it both ways.</p>
+
+<h3>Other cool findings</h3>
+
+<p>Three things went wrong on the way.</p>
+
+<h4>🟣 Counting per film timed out</h4>
+
+<p>My first query grouped Wikidata's review scores by film, and the SPARQL endpoint timed out. Filtering by review method instead (&quot;give me every score of this type&quot;) returns the whole set in one query that takes about 2.5 seconds. Count by method, never by film.</p>
+
+<h4>🟠 A correct number that looked wrong</h4>
+
+<p>One source rates out of 10. I converted 5.1/10 to 51% so everything lined up, and when I read it back I took it for a wrong number. It was right and unreadable. Every score now carries a <code>display</code> field in its source's own scale:</p>
+
+<pre><code class="language-sh">curl -s 'https://nichedb.dev/api/v1/goldilocks?q=starfield' | jq '.scores[0].critic.display'</code></pre>
+
+<h4>🟢 The title you are looking at cannot wait for the nightly job</h4>
+
+<p>Scores refreshed once a day. So a person would search a film that opened yesterday and get stale halves. Now a lookup first reads any matching title it has not read yet, up to 5 at a time, and then answers. When a score has a slow refresh path, the one somebody is staring at goes first.</p>
+
+<p>Next I want books. I need two scores per book that I am allowed to use, and so far I have neither.</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/goldilocks-04-dork-lastjedi-20261229.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The Last Jedi scores 66 percent with the verdict Fans be dumb</a></p>
+
+<p>I am not getting involved in this one.</p>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Find me: <a rel="me" href="https://defcon.social/@chovy">Mastodon</a> &middot;
+<a rel="me" href="https://github.com/ralyodio">GitHub</a> &middot;
+<a rel="me" href="mailto:anthony@profullstack.com">email</a></p>
+
+</article>
+
+<script data-site="099436d8-e1b1-4b4e-bc04-b3fbff5c4ead" src="https://crawlproof.com/stats.js" async></script>
+<script src="https://crawlproof.com/ad.js" async></script>
+
+</body>
+</html>

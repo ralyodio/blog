@@ -9,7 +9,16 @@
 		<managingEditor>anthony@profullstack.com (Anthony Ettinger)</managingEditor>
 		<webMaster>anthony@profullstack.com (Anthony Ettinger)</webMaster>
 		<generator>build-feed.mjs</generator>
-		<lastBuildDate>Thu, 24 Dec 2026 10:44:34 GMT</lastBuildDate>
+		<lastBuildDate>Tue, 29 Dec 2026 18:16:06 GMT</lastBuildDate>
+
+		<item>
+			<title>🥣 NicheDB’s Goldilocks Score: critics plus fans, divided by two</title>
+			<link>https://dev.profullstack.com/~anthony/blog/293-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/293-post.html</guid>
+			<pubDate>Tue, 29 Dec 2026 18:16:05 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>One number between the critics and the fans, both halves left on screen, and the comics blog that gave it a better voice.</description>
+		</item>
 
 		<item>
 			<title>11 lines, ten app projects: building Tavi, part 1</title>
@@ -90,15 +99,6 @@
 			<pubDate>Fri, 04 Dec 2026 07:07:45 GMT</pubDate>
 			<dc:creator>Anthony Ettinger</dc:creator>
 			<description>feature.agent is an AI widget for web extensions: describe a feature, review the code, and it runs inside the page with your own login. No iframes. Free for 30 days, no credit card.</description>
-		</item>
-
-		<item>
-			<title>Train your own model on the c0mpute network (and how to be the machine that trains it)</title>
-			<link>https://dev.profullstack.com/~anthony/blog/283-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/283-post.html</guid>
-			<pubDate>Mon, 30 Nov 2026 12:56:16 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>How to fine-tune a small language model on the c0mpute network with one command, how every run now records exactly how it was trained so anyone can train it again, and how to run a training node or a whole fleet of them.</description>
 		</item>
 	</channel>
 </rss>
