@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I almost paid $138 a month for 6.8 GB of torrents &mdash; Chovy's Blog</title>
+<link rel="canonical" href="https://dev.profullstack.com/~anthony/blog/294-post.html">
+<link rel="alternate" type="application/rss+xml" title="Chovy's Blog" href="feed.xml">
+<meta name="date" content="2026-12-30T14:55:56Z">
+<meta name="description" content="A dollar a month per torrent is a bad thing to pay and a good thing to charge.">
+</head>
+<body>
+
+<article>
+
+<h1>I almost paid $138 a month for 6.8 GB of torrents</h1>
+
+<p><em>2026-12-30, by Anthony &ldquo;chovy&rdquo; Ettinger.</em></p>
+
+<p><small><strong>How this was written:</strong> drafted with an AI assistant from my own notes, then edited by me.</small></p>
+
+<aside data-cp-ad data-slot="50ba73a3-22b6-4264-9b2d-7f866759e287" data-format="text_link"></aside>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>We pay people to seed our own music. This morning I looked at the page and thought the price should be simpler: a dollar a month per torrent, up to 100 GB. Easy to say, easy to remember.</p>
+
+<p>Then I did the multiplication. We have 138 bands, so 138 torrents, and all of it together is 6.8 GB. One person with a laptop could load the lot and be owed $138 a month, for less disk than a phone game.</p>
+
+<p>What was wrong with my number:</p>
+
+<ul>
+	<li>It paid per torrent, and our torrents average 50 MB</li>
+	<li>Nobody was paying us for any of it</li>
+	<li>The same dollar is fair at 100 GB and silly at 50 MB</li>
+</ul>
+
+<p>What a price had to do instead:</p>
+
+<ul>
+	<li>Cover the disk with something left over</li>
+	<li>Leave the person seeding with most of the money</li>
+	<li>Fit in one sentence</li>
+</ul>
+
+<h3>The aim</h3>
+
+<p>The price was right. It was pointing the wrong way. A dollar a month is a bad thing to pay per torrent and a good thing to charge.</p>
+
+<p>So that is what <a href="https://bittorrented.com/hire-a-seeder">bittorrented.com/hire-a-seeder</a> does now. You paste a .torrent, a magnet link or an infohash. You say which open licence it is under, or that it is public domain, and you sign that. One of our seedboxes picks it up and gets checked every six hours.</p>
+
+<p>We do not take anything else. No films, no &quot;I found it somewhere&quot;. Our own boxes hold this stuff under our own name, so if you cannot say why it may be shared, we do not seed it.</p>
+
+<p>I have wanted this for years. Torrents are a great way to publish a big file and a terrible way to keep one, because the whole thing depends on somebody not closing a laptop.</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/hire-a-seeder-02-music-20261230.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The seeding page: 138 bands, 6.8 GiB, one shared pool</a></p>
+
+<h4>The math</h4>
+
+<p>A full 100 GB torrent, one month:</p>
+
+<ul>
+	<li>You pay $1.00</li>
+	<li>The disk costs about $0.40, at what we charge for storage elsewhere</li>
+	<li>Whoever seeds it earns $0.80, and we keep $0.20</li>
+</ul>
+
+<p>Right now the seeder is always one of our own boxes, so we get both halves. Paying outside seeders for these jobs is not built yet.</p>
+
+<p>Before today our cut was 1%. On a dollar, that is one cent, and a cent does not cover the payment it arrived in.</p>
+
+<p>!<a href="https://dev.profullstack.com/~anthony/blog/assets/hire-a-seeder-01-page-20261230.png?utm_source=htmlblog&amp;utm_medium=blog&amp;utm_campaign=launch-announcement">The page and the price</a></p>
+
+<h3>Gotchas</h3>
+
+<h4>🪙 The dollar that cost $1.01</h4>
+
+<p>The rate is stored to six decimals and I rounded it up, to be safe. For a small torrent that made the total $1.000001. The checkout rounds up to the cent, to be safe. Two safe roundings, and a $1 product costs $1.01. The rate now rounds down.</p>
+
+<h4>🧾 A new fee that changed old bills</h4>
+
+<p>The checkout did not read the fee saved with an order. It worked it out again from the current rate. Raise the fee and everyone holding an unpaid $1.01 quote suddenly owes $1.25. Orders now keep the fee they were quoted with, and there is a test for it.</p>
+
+<h4>🔗 The link preview was selling something else</h4>
+
+<p>The price went live on our pricing page, and I nearly shared that link. Its preview card said &quot;Stream music, movies, books, and live TV&quot;. For a page about legal torrents. Check yours before you post it:</p>
+
+<pre><code class="language-sh">curl -s https://bittorrented.com/hire-a-seeder | grep -o 'og:[a-z]*&quot; content=&quot;[^&quot;]*'</code></pre>
+
+<p>If you would rather earn than pay, the music is still up for seeding, and a pool of $5 a month is split between everyone who does it. That is pocket money, and the page says so.</p>
+
+<p>Next I want strangers' boxes to take these jobs and get the 80 cents.</p>
+
+<p>Written with help from my AI agent, which also caught the $138.</p>
+
+<nav>
+	<a href="../blog">back to my blog postings</a>
+</nav>
+
+<p>Find me: <a rel="me" href="https://defcon.social/@chovy">Mastodon</a> &middot;
+<a rel="me" href="https://github.com/ralyodio">GitHub</a> &middot;
+<a rel="me" href="mailto:anthony@profullstack.com">email</a></p>
+
+</article>
+
+<script data-site="099436d8-e1b1-4b4e-bc04-b3fbff5c4ead" src="https://crawlproof.com/stats.js" async></script>
+<script src="https://crawlproof.com/ad.js" async></script>
+
+</body>
+</html>

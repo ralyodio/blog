@@ -9,7 +9,16 @@
 		<managingEditor>anthony@profullstack.com (Anthony Ettinger)</managingEditor>
 		<webMaster>anthony@profullstack.com (Anthony Ettinger)</webMaster>
 		<generator>build-feed.mjs</generator>
-		<lastBuildDate>Tue, 29 Dec 2026 18:16:06 GMT</lastBuildDate>
+		<lastBuildDate>Wed, 30 Dec 2026 14:55:56 GMT</lastBuildDate>
+
+		<item>
+			<title>I almost paid $138 a month for 6.8 GB of torrents</title>
+			<link>https://dev.profullstack.com/~anthony/blog/294-post.html</link>
+			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/294-post.html</guid>
+			<pubDate>Wed, 30 Dec 2026 14:55:56 GMT</pubDate>
+			<dc:creator>Anthony Ettinger</dc:creator>
+			<description>A dollar a month per torrent is a bad thing to pay and a good thing to charge.</description>
+		</item>
 
 		<item>
 			<title>🥣 NicheDB’s Goldilocks Score: critics plus fans, divided by two</title>
@@ -90,15 +99,6 @@
 			<pubDate>Mon, 07 Dec 2026 06:43:45 GMT</pubDate>
 			<dc:creator>Anthony Ettinger</dc:creator>
 			<description>c0mpute Apps runs a container with a server, a database file, secrets and a health check on network nodes. What a real deploy looked like today, and the four things that bit me.</description>
-		</item>
-
-		<item>
-			<title>Add a feature to any website by describing it: feature.agent</title>
-			<link>https://dev.profullstack.com/~anthony/blog/284-post.html</link>
-			<guid isPermaLink="true">https://dev.profullstack.com/~anthony/blog/284-post.html</guid>
-			<pubDate>Fri, 04 Dec 2026 07:07:45 GMT</pubDate>
-			<dc:creator>Anthony Ettinger</dc:creator>
-			<description>feature.agent is an AI widget for web extensions: describe a feature, review the code, and it runs inside the page with your own login. No iframes. Free for 30 days, no credit card.</description>
 		</item>
 	</channel>
 </rss>
